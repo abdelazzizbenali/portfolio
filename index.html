@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abd elAzziz Benali — The Portfolio Chase</title>
+<meta name="description" content="Portfolio of Abd elAzziz Benali — developer from Algeria. TypeScript, React, Supabase, PHP, Java. Tom & Jerry approved.">
+<style>
+  :root{
+    --bg:#fdf6e3; --bg2:#f6ead0; --ink:#2b2118; --card:#fffaf0;
+    --blue:#3b6ea5; --blue2:#2c537d; --red:#d9534f; --yellow:#f7c948;
+    --brown:#8b5a2b; --line:#2b2118; --shadow:6px 6px 0 var(--line);
+    --accent:var(--blue); --accent2:var(--yellow);
+    --radius:16px;
+  }
+  body.jerry{
+    --bg:#fff8e7; --bg2:#ffeec2; --accent:#c96a1b; --accent2:#f7c948;
+    --blue:#c96a1b; --blue2:#9c4f10;
+  }
+  body.tom{
+    --bg:#eef4fb; --bg2:#dbe8f6; --accent:#3b6ea5; --accent2:#9fc3e8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+    background-image:radial-gradient(var(--bg2) 1.5px, transparent 1.5px);
+    background-size:22px 22px;
+    transition:background-color .4s ease;
+  }
+  a{color:var(--blue2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--bg); border-bottom:3px solid var(--line);
+  }
+  nav{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;letter-spacing:.5px;text-decoration:none;color:var(--ink)}
+  .logo .badge{
+    width:38px;height:38px;border-radius:50%;border:3px solid var(--line);
+    background:var(--yellow); display:grid;place-items:center; box-shadow:3px 3px 0 var(--line);
+    font-size:1.15rem;
+  }
+  nav .links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  nav a.navlink{
+    text-decoration:none;color:var(--ink);font-weight:700;padding:6px 12px;border-radius:999px;
+    border:2px solid transparent; transition:.2s;
+  }
+  nav a.navlink:hover{border-color:var(--line);background:var(--accent2)}
+  .mode-switch{display:flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;box-shadow:3px 3px 0 var(--line);background:var(--card)}
+  .mode-switch button{
+    border:0;padding:6px 14px;font-weight:800;cursor:pointer;background:transparent;color:var(--ink);
+    font-family:inherit;font-size:.85rem;
+  }
+  .mode-switch button.on{background:var(--accent);color:#fff}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    border-bottom:3px solid var(--line);
+    background:linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%);
+    overflow:hidden; position:relative;
+  }
+  .hero-inner{padding:56px 20px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;max-width:1080px;margin:0 auto}
+  .titlecard{
+    display:inline-block;border:3px solid var(--line);border-radius:var(--radius);
+    background:var(--card);box-shadow:var(--shadow);padding:22px 26px;transform:rotate(-1deg);
+  }
+  .kicker{font-size:.78rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+  h1{
+    font-size:clamp(2rem,5vw,3.3rem);line-height:1.02;margin:0 0 10px;font-weight:900;
+    font-family:"Cooper Black","Arial Black",Impact,sans-serif; letter-spacing:.5px;
+  }
+  h1 .star{color:var(--accent)}
+  .sub{font-size:1.05rem;margin:0 0 16px;max-width:46ch}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:900;font-family:inherit;
+    padding:11px 20px;border-radius:999px;border:3px solid var(--line);cursor:pointer;
+    box-shadow:4px 4px 0 var(--line); transition:transform .12s ease, box-shadow .12s ease;
+    background:var(--accent);color:#fff;font-size:.95rem;
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+  .btn.alt{background:var(--accent2);color:var(--ink)}
+  .btn.ghost{background:var(--card);color:var(--ink)}
+
+  /* ---------- Chase scene ---------- */
+  .scene{position:relative;height:230px;margin-top:8px}
+  .mousehole{
+    position:absolute;right:26px;bottom:0;width:74px;height:96px;
+    background:#2b2118;border-radius:37px 37px 0 0;border:3px solid var(--line);
+    overflow:hidden;
+  }
+  .mousehole::after{
+    content:"";position:absolute;right:10px;top:52px;width:16px;height:16px;
+    background:radial-gradient(circle at 35% 35%, #ffd97a 2.5px, transparent 3px), #6b4a1f;
+    border-radius:50%;
+  }
+  .floor{position:absolute;left:0;right:0;bottom:0;height:16px;border-top:3px solid var(--line);background:repeating-linear-gradient(90deg,var(--brown) 0 14px,#744c25 14px 28px)}
+  .runner{position:absolute;bottom:16px;width:96px;height:96px;animation:run 6s linear infinite}
+  .runner.tom{right:100%;animation-delay:0s}
+  .runner.jerry{right:100%;width:66px;height:66px;animation-duration:6s;animation-delay:.65s}
+  @keyframes run{
+    0%{transform:translateX(0) }
+    88%{transform:translateX(calc(100vw + 200px))}
+    89%{opacity:1}
+    90%{opacity:0}
+    100%{transform:translateX(calc(100vw + 200px));opacity:0}
+  }
+  .runner svg{width:100%;height:100%;filter:drop-shadow(3px 4px 0 rgba(43,33,24,.35))}
+  .dust{position:absolute;bottom:16px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:2px solid var(--line);opacity:0;animation:dust 6s linear infinite}
+  .dust.d1{animation-delay:.15s}.dust.d2{animation-delay:.35s}.dust.d3{animation-delay:.5s}
+  @keyframes dust{
+    0%{opacity:0;transform:translateX(0) scale(.4)}
+    10%{opacity:.9}
+    88%{transform:translateX(100vw) scale(1)}
+    92%,100%{opacity:0}
+  }
+  .cheese{position:absolute;bottom:16px;left:8%;width:46px;height:32px;pointer-events:none}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .sec-head .card-icon{
+    width:44px;height:44px;border-radius:12px;border:3px solid var(--line);background:var(--yellow);
+    display:grid;place-items:center;font-size:1.3rem;box-shadow:3px 3px 0 var(--line)
+  }
+  h2{font-size:clamp(1.5rem,3vw,2rem);margin:0;font-family:"Cooper Black","Arial Black",Impact,sans-serif;font-weight:900}
+  .panel{
+    background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;
+  }
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+  .fact-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .fact-list li{display:flex;gap:10px;align-items:flex-start}
+  .fact-list .bullet{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);
+    background:var(--accent2);display:grid;place-items:center;font-weight:900;font-size:.85rem;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .project{
+    background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .project:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--line)}
+  .project .top{display:flex;align-items:center;gap:12px}
+  .project .emoji{
+    width:46px;height:46px;border-radius:12px;border:3px solid var(--line);display:grid;place-items:center;
+    background:var(--accent2);font-size:1.35rem;flex:0 0 auto;
+  }
+  .project h3{margin:0;font-size:1.2rem;font-family:"Cooper Black","Arial Black",sans-serif}
+  .project .ar{font-size:.85rem;opacity:.75;margin:0;font-weight:700}
+  .project p{margin:0;font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{
+    font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:999px;
+    border:2px solid var(--line);background:var(--bg2);
+  }
+  .project .link-row{display:flex;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+  .project .link-row a{
+    text-decoration:none;font-weight:900;font-size:.88rem;padding:6px 14px;border-radius:999px;
+    border:2px solid var(--line);background:var(--accent);color:#fff;box-shadow:3px 3px 0 var(--line);
+    transition:transform .12s ease;
+  }
+  .project .link-row a:hover{transform:translate(-2px,-2px)}
+  .project .link-row a.repo{background:var(--card);color:var(--ink)}
+
+  /* ---------- Skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:2px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:800;font-size:.85rem;
+    background:var(--bg2);box-shadow:2px 2px 0 var(--line);
+  }
+
+  /* ---------- Contact / footer ---------- */
+  .contact-panel{
+    background:var(--blue2);color:#fff;border:3px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:32px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .contact-panel h2{color:#fff}
+  .contact-panel p{margin:6px 0 0;opacity:.92}
+  footer{
+    border-top:3px solid var(--line);padding:22px 0;text-align:center;font-size:.85rem;background:var(--bg2);
+  }
+  footer .cheese-line{font-weight:800}
+
+  @media (max-width:820px){
+    .hero-inner{grid-template-columns:1fr;padding-top:36px}
+    .scene{height:190px}
+    .about-grid,.projects,.skill-groups{grid-template-columns:1fr}
+    nav .links{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .runner,.dust{animation:none;display:none}
+    .scene::after{content:"🐭➡️🐱";position:absolute;left:20px;bottom:30px;font-size:2rem}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body class="classic">
+
+<!-- ================= NAV ================= -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">
+        <span class="badge">🐭</span>
+        <span>Abd elAzziz <span style="color:var(--red)">Benali</span></span>
+      </a>
+      <div class="links">
+        <a class="navlink" href="#about">About</a>
+        <a class="navlink" href="#work">Work</a>
+        <a class="navlink" href="#skills">Skills</a>
+        <a class="navlink" href="#contact">Contact</a>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Theme">
+        <button id="tomBtn" onclick="setMode('tom')">Tom</button>
+        <button id="jerryBtn" onclick="setMode('jerry')">Jerry</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <div class="titlecard">
+      <p class="kicker">★ Now starring ★</p>
+      <h1>ABD EL AZZIZ<br>BENALI <span class="star">in</span><br>THE PORTFOLIO CHASE</h1>
+      <p class="sub">Developer from Algeria building fast, thoughtful, Arabic-first products — with a soft spot for the greatest cat-and-mouse duo in history.</p>
+      <div class="cta-row">
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn alt" href="https://github.com/abdelazzizbenali" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="#contact">Say hi</a>
+      </div>
+    </div>
+
+    <!-- Animated chase -->
+    <div class="scene" aria-hidden="true">
+      <svg class="cheese" viewBox="0 0 46 32"><path d="M2 30 L44 14 L44 30 Z" fill="#f7c948" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="24" r="2.5" fill="#2b2118"/><circle cx="37" cy="21" r="2" fill="#2b2118"/></svg>
+
+      <div class="runner tom">
+        <svg viewBox="0 0 100 100">
+          <!-- Tom-ish cat: running -->
+          <g stroke="#2b2118" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M70 70 Q88 58 82 42 Q80 36 86 34" fill="none"/><!-- tail -->
+            <ellipse cx="44" cy="58" rx="28" ry="18" fill="#9aa7b5"/><!-- body -->
+            <path d="M60 42 L52 20 L38 26 Z" fill="#9aa7b5"/><!-- ear back -->
+            <circle cx="58" cy="36" r="19" fill="#9aa7b5"/><!-- head -->
+            <path d="M46 22 L40 4 L56 14 Z" fill="#9aa7b5"/><!-- ear front -->
+            <path d="M46 9 L44 17 L52 15 Z" fill="#e8a3a3" stroke-width="2"/><!-- inner ear -->
+            <circle cx="64" cy="32" r="4.5" fill="#fff"/><circle cx="65.5" cy="32" r="2" fill="#2b2118" stroke="none"/><!-- eye -->
+            <ellipse cx="74" cy="40" rx="5" ry="3.6" fill="#e8a3a3" stroke-width="2"/><!-- muzzle -->
+            <path d="M56 44 L68 44 M54 48 L68 47 M56 52 L68 50" stroke-width="2"/><!-- whiskers -->
+            <!-- legs -->
+            <path d="M30 70 L24 86 L34 86 M40 72 L38 88 L48 88 M56 70 L60 86 L70 86 M48 68 L52 84 L62 84" fill="none" stroke-width="3.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="runner jerry">
+        <svg viewBox="0 0 100 100">
+          <!-- Jerry-ish mouse: running with cheese -->
+          <g stroke="#2b2118" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M22 70 Q6 62 12 48" fill="none"/><!-- tail -->
+            <ellipse cx="48" cy="60" rx="24" ry="16" fill="#b5763c"/><!-- body -->
+            <circle cx="68" cy="44" r="16" fill="#b5763c"/><!-- head -->
+            <circle cx="54" cy="28" r="9" fill="#b5763c"/><!-- ear -->
+            <circle cx="54" cy="28" r="4.5" fill="#e8a3a3" stroke-width="2"/>
+            <circle cx="74" cy="26" r="9" fill="#b5763c"/>
+            <circle cx="74" cy="26" r="4.5" fill="#e8a3a3" stroke-width="2"/>
+            <circle cx="78" cy="42" r="3.6" fill="#fff"/><circle cx="79.5" cy="42" r="1.7" fill="#2b2118" stroke="none"/>
+            <circle cx="86" cy="50" r="2.6" fill="#2b2118" stroke="none"/><!-- nose -->
+            <path d="M38 74 L32 88 L42 88 M50 76 L48 90 L58 90" fill="none" stroke-width="3.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <span class="dust d1"></span><span class="dust d2"></span><span class="dust d3"></span>
+      <div class="mousehole"></div>
+      <div class="floor"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="card-icon">🧀</span>
+      <h2>The Mouse Hole — About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="panel">
+        <p style="margin-top:0">I'm <strong>Abd elAzziz Benali</strong>, a developer and builder from Algeria. I design and ship complete products end-to-end: polished, responsive interfaces, solid databases with real row-level security, and clean deployments.</p>
+        <p>My work leans into <strong>Arabic-first (RTL) experiences</strong> and practical software for real Algerian use cases — from a luxury jewelry house to intercity transport booking — plus desktop tooling in Java.</p>
+        <p style="margin-bottom:0">And yes: I love <strong>Tom &amp; Jerry</strong>. The chase, the slapstick, the underdog winning in the end — it's the best product story ever told. 🐱🐭</p>
+      </div>
+      <div class="panel">
+        <ul class="fact-list">
+          <li><span class="bullet">📍</span><span><strong>Based in</strong><br>Algeria — open to remote work worldwide</span></li>
+          <li><span class="bullet">⚡</span><span><strong>Specialties</strong><br>TypeScript · React · Supabase · PHP · Java</span></li>
+          <li><span class="bullet">🌍</span><span><strong>Languages</strong><br>Arabic · French · English</span></li>
+          <li><span class="bullet">💼</span><span><strong>Status</strong><br>Available for new projects</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work" style="background:var(--bg2);border-top:3px solid var(--line);border-bottom:3px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="card-icon">🧺</span>
+      <h2>The Cheese Vault — Selected Work</h2>
+    </div>
+    <div class="projects">
+
+      <article class="project">
+        <div class="top">
+          <span class="emoji">💎</span>
+          <div><h3>Huliy</h3><p class="ar">حُلِيّ — luxury jewelry house</p></div>
+        </div>
+        <p>A complete e-commerce platform for a luxury stainless-steel jewelry brand: storefront, cart, checkout, accounts, wishlist, coupons, inventory and a full admin dashboard. Trilingual (AR/FR/EN), hardened with row-level security, rate limits and Apache security headers.</p>
+        <div class="tags"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind v4</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span></div>
+        <div class="link-row">
+          <a href="https://huliy.run.place" target="_blank" rel="noopener">Live site ↗</a>
+          <a class="repo" href="https://github.com/abdelazzizbenali/huliy" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="top">
+          <span class="emoji">🚌</span>
+          <div><h3>Tariki</h3><p class="ar">طريقي — intercity transport booking</p></div>
+        </div>
+        <p>Arabic-first booking for travel across Algeria. Compare train, bus and shared-taxi options, pick your seat on a live seat map, book and manage tickets — with dedicated customer, agency, station and admin interfaces. Deployed with Docker on Fly.io.</p>
+        <div class="tags"><span class="tag">PHP 8.3</span><span class="tag">PostgreSQL</span><span class="tag">JavaScript</span><span class="tag">Docker</span><span class="tag">Fly.io</span></div>
+        <div class="link-row">
+          <a href="https://tariki.run.place" target="_blank" rel="noopener">Live site ↗</a>
+          <a class="repo" href="https://github.com/abdelazzizbenali/tariki" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="top">
+          <span class="emoji">🗺️</span>
+          <div><h3>Wasla</h3><p class="ar">Passenger site &amp; TransitFlow staff console</p></div>
+        </div>
+        <p>A transit passenger site with route planning, ticket QR codes and an internal staff console for managing a MySQL transit database. Includes a browser demo, Leaflet map rendering, and a PHP/MySQL production path.</p>
+        <div class="tags"><span class="tag">PHP 8.2</span><span class="tag">MySQL 8</span><span class="tag">Leaflet</span><span class="tag">JavaScript</span><span class="tag">OpenStreetMap</span></div>
+        <div class="link-row">
+          <a class="repo" href="https://github.com/abdelazzizbenali/wasla" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="top">
+          <span class="emoji">🐾</span>
+          <div><h3>VetCustomerManager</h3><p class="ar">Veterinary customer management</p></div>
+        </div>
+        <p>A Java desktop application for managing veterinary clients, with Maven publishing and Qodana static-analysis CI integrated into the workflow.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Maven</span><span class="tag">Qodana CI</span></div>
+        <div class="link-row">
+          <a class="repo" href="https://github.com/abdelazzizbenali/VetCustomerManager" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="card-icon">⚙️</span>
+      <h2>The Trap — Toolkit</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="panel">
+        <h3 style="margin-top:0;font-family:'Cooper Black','Arial Black',sans-serif">Front-end &amp; Apps</h3>
+        <div class="chips">
+          <span class="chip">TypeScript</span><span class="chip">React 19</span><span class="chip">Tailwind CSS v4</span>
+          <span class="chip">Vite</span><span class="chip">TanStack Query</span><span class="chip">i18next</span>
+          <span class="chip">React Router</span><span class="chip">Motion</span><span class="chip">RTL / Arabic-first UI</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0;font-family:'Cooper Black','Arial Black',sans-serif">Back-end &amp; Data</h3>
+        <div class="chips">
+          <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Row Level Security</span>
+          <span class="chip">PHP 8</span><span class="chip">MySQL 8</span><span class="chip">REST APIs</span>
+          <span class="chip">Auth &amp; Sessions</span><span class="chip">Zod</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0;font-family:'Cooper Black','Arial Black',sans-serif">Ops &amp; Security</h3>
+        <div class="chips">
+          <span class="chip">Docker</span><span class="chip">Fly.io</span><span class="chip">Apache</span>
+          <span class="chip">CSP &amp; Security Headers</span><span class="chip">Turnstile</span><span class="chip">Git &amp; GitHub Actions</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0;font-family:'Cooper Black','Arial Black',sans-serif">Desktop &amp; Quality</h3>
+        <div class="chips">
+          <span class="chip">Java</span><span class="chip">Maven</span><span class="chip">Qodana</span>
+          <span class="chip">Python</span><span class="chip">Accessibility</span><span class="chip">Design Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <h2>Got a project? Let's chase it down. 🐭</h2>
+        <p>Find me on GitHub — open to freelance, collaboration and full-time roles.</p>
+      </div>
+      <a class="btn alt" href="https://github.com/abdelazzizbenali" target="_blank" rel="noopener">github.com/abdelazzizbenali ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="cheese-line">🧀 No mice were harmed in the making of this portfolio.</p>
+    <p>© <span id="yr"></span> Abd elAzziz Benali</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  function setMode(mode){
+    document.body.classList.remove('tom','jerry');
+    if(mode === 'tom' || mode === 'jerry') document.body.classList.add(mode);
+    document.getElementById('tomBtn').classList.toggle('on', mode === 'tom');
+    document.getElementById('jerryBtn').classList.toggle('on', mode === 'jerry');
+  }
+  setMode('tom');
+</script>
+</body>
+</html>
