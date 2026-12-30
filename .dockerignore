@@ -1,0 +1,13 @@
+# Not needed inside the image.
+.git
+.github
+Dockerfile
+.dockerignore
+fly.toml
+README.md
+nginx/security-headers.conf.bak
+
+# Just in case local tooling creeps in.
+node_modules
+__pycache__
+*.log

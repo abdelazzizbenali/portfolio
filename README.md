@@ -22,4 +22,26 @@ Then open `http://localhost:8000`. No build step or install required.
 
 ## Deploy
 
-Push to GitHub Pages, or upload the files to any static host (Apache, Netlify, Cloudflare Pages, run.place).
+The site ships as a tiny nginx container — no build step, ~10 MB image.
+
+### Fly.io
+
+`Dockerfile`, `nginx.conf`, `nginx/security-headers.conf`, and `fly.toml` are ready to go:
+
+```bash
+fly launch          # pick a name when prompted (or: fly launch --name my-portfolio)
+fly deploy          # builds the Dockerfile and ships it
+```
+
+`fly.toml` mirrors the Tariki setup: HTTP service on internal port 80, `force_https`, auto-stop/start machines, 256 MB shared-CPU VM (idle machines cost nothing). Change `app = 'portfolio'` to your preferred name, or set it during `fly launch`. For a custom domain: `fly certs add yourdomain.dev`.
+
+Verify locally without Fly:
+
+```bash
+docker build -t portfolio .
+docker run --rm -p 8080:80 portfolio
+```
+
+### Anywhere else
+
+Push to GitHub Pages, or upload `index.html`, `styles.css`, `script.js`, and `assets/` to any static host (Netlify, Cloudflare Pages, run.place).
