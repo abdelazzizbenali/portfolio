@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abd elAzziz Benali — Full-Stack Developer &amp; Cheese Enthusiast</title>
+  <meta name="description" content="Portfolio of Abd elAzziz Benali — full-stack developer building secure, trilingual web applications with React, TypeScript, Supabase, PHP and PostgreSQL. Powered by Tom &amp; Jerry." />
+  <meta name="theme-color" content="#FFF6E5" />
+  <meta property="og:title" content="Abd elAzziz Benali — Full-Stack Developer" />
+  <meta property="og:description" content="HULIY, Tariki, Wasla & more. Secure, trilingual, RTL-ready web apps — with a healthy dose of Tom &amp; Jerry." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@500;700;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Film-strip ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>NOW SHOWING · ABD EL AZZIZ BENALI · FULL-STACK DEVELOPER · TOM &amp; JERRY APPROVED · TYPE SCRIPT · SUPABASE · POSTGRESQL · PHP · RTL · RLS · CHEESE · </span>
+      <span>NOW SHOWING · ABD EL AZZIZ BENALI · FULL-STACK DEVELOPER · TOM &amp; JERRY APPROVED · TYPE SCRIPT · SUPABASE · POSTGRESQL · PHP · RTL · RLS · CHEESE · </span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Abd elAzziz Benali home">
+        <span class="brand__hole" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42">
+            <path d="M5 42a19 19 0 0 1 38 0Z" fill="#23262F" stroke="#23262F" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="24" cy="30" r="10" fill="#B57948" stroke="#23262F" stroke-width="3"/>
+            <circle cx="18" cy="20" r="6.5" fill="#B57948" stroke="#23262F" stroke-width="3"/>
+            <circle cx="30" cy="20" r="6.5" fill="#B57948" stroke="#23262F" stroke-width="3"/>
+            <circle cx="18" cy="20" r="3.2" fill="#F3B8A6"/>
+            <circle cx="30" cy="20" r="3.2" fill="#F3B8A6"/>
+            <circle cx="21" cy="29" r="1.7" fill="#23262F"/>
+            <circle cx="27" cy="29" r="1.7" fill="#23262F"/>
+            <path d="M22 34q2 2 4 0" fill="none" stroke="#23262F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 24l-6-2M13 28l-6 1M35 24l6-2M35 28l6 1" stroke="#23262F" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>ABD EL AZZIZ</strong>
+          <small data-i18n="nav.brandSub">the developer behind the chase</small>
+        </span>
+      </a>
+
+      <nav class="nav__links" id="primary-nav" aria-label="Main navigation">
+        <a href="#about" data-i18n="nav.about">The Plot</a>
+        <a href="#work" data-i18n="nav.work">Episodes</a>
+        <a href="#toolkit" data-i18n="nav.toolkit">Toolkit</a>
+        <a href="#approach" data-i18n="nav.approach">Game Plan</a>
+        <a href="#contact" data-i18n="nav.contact">Final Scene</a>
+      </nav>
+
+      <div class="nav__tools">
+        <div class="cheese-pill" id="cheese-pill" title="Catch Jerry in the hero to collect cheese">
+          <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+            <path d="M3 22 27 8l3 16Z" fill="#FFC93C" stroke="#23262F" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="17" cy="18" r="2.2" fill="#F2A900"/>
+            <circle cx="24" cy="20" r="1.6" fill="#F2A900"/>
+            <circle cx="11" cy="22" r="1.4" fill="#F2A900"/>
+          </svg>
+          <span id="cheese-count">0</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-switch__btn" data-lang="ar">عربي</button>
+        </div>
+        <button type="button" class="icon-btn chaos-toggle" id="chaos-toggle" aria-pressed="true" title="Toggle chasing mouse">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 17c3-6 6-9 10-9 3 0 5 2 5 5s-2 5-5 5c-2 0-3-1-3-3"/>
+            <circle cx="16" cy="10" r="1"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / SCENE 01 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__dots" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="scene-tag"><span class="scene-tag__num">01</span> <span data-i18n="hero.scene">THE CHASE BEGINS</span></div>
+          <h1 id="hero-title" class="hero__title">
+            <span data-i18n="hero.hey">Hey, I'm</span><br />
+            <span class="hero__name">Abd elAzziz<span class="hero__dot">.</span></span>
+          </h1>
+          <p class="hero__role" data-i18n="hero.role">Full-Stack Developer · Security-Minded Builder · Tom &amp; Jerry Fan</p>
+          <p class="hero__lead" data-i18n="hero.lead">I build fast, secure, trilingual web apps — from luxury e-commerce to national transit booking. Like Jerry, I never get caught by a boring requirement.</p>
+
+          <div class="hero__actions">
+            <a href="#work" class="btn btn--primary">
+              <span data-i18n="hero.ctaWork">See the episodes</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button type="button" class="btn btn--ghost" id="catch-btn">
+              <span data-i18n="hero.ctaCatch">Catch Jerry!</span>
+              <span class="btn__mini" aria-hidden="true">🧀</span>
+            </button>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta-item">
+              <span class="meta-item__icon" aria-hidden="true">📍</span>
+              <span data-i18n="hero.location">Djelfa, Algeria</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-item__icon" aria-hidden="true">🌐</span>
+              <span data-i18n="hero.languages">AR · FR · EN + RTL</span>
+            </div>
+            <div class="meta-item meta-item--open">
+              <span class="meta-item__pulse" aria-hidden="true"></span>
+              <span data-i18n="hero.available">Open to work &amp; collaborations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartoon stage -->
+        <div class="hero__stage">
+          <div class="speech-bubble" data-i18n="hero.bubble">Build it. Secure it. Ship it. Repeat. (And grab the cheese.)</div>
+          <div class="comic-burst" aria-hidden="true"><span data-i18n="hero.burst">BOING!</span></div>
+          <div class="stage-frame" id="stage-frame">
+            <svg class="chase-scene" viewBox="0 0 560 440" role="img" aria-label="Cartoon cat chasing a mouse carrying a wedge of cheese">
+              <defs>
+                <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="3" r="2" fill="#E8B84B" opacity="0.45"/>
+                </pattern>
+                <radialGradient id="stageGlow" cx="50%" cy="45%" r="60%">
+                  <stop offset="0%" stop-color="#FFF4C4"/>
+                  <stop offset="100%" stop-color="#FFE29A"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Frame background -->
+              <rect x="6" y="6" width="548" height="428" rx="24" fill="url(#stageGlow)" stroke="#23262F" stroke-width="5"/>
+              <rect x="6" y="6" width="548" height="428" rx="24" fill="url(#halftone)"/>
+              <!-- Action rays -->
+              <g stroke="#F2A900" stroke-width="5" stroke-linecap="round" opacity="0.55">
+                <path d="M280 220 80 60"/><path d="M280 220 210 35"/><path d="M280 220 370 35"/>
+                <path d="M280 220 500 90"/><path d="M280 220 530 250"/><path d="M280 220 460 400"/>
+                <path d="M280 220 120 380"/><path d="M280 220 35 240"/>
+              </g>
+              <!-- Ground line & dust clouds -->
+              <path d="M24 372h512" stroke="#23262F" stroke-width="5" stroke-linecap="round"/>
+              <g class="dust" fill="#FFFDF6" stroke="#23262F" stroke-width="3">
+                <circle cx="345" cy="358" r="14"/><circle cx="368" cy="362" r="10"/><circle cx="384" cy="356" r="7"/>
+                <circle cx="80" cy="360" r="12"/><circle cx="62" cy="364" r="8"/>
+              </g>
+
+              <!-- TOM (cat) -->
+              <g class="tom-character">
+                <!-- tail -->
+                <path d="M150 300 C95 305 78 260 105 230 C118 215 128 226 118 240" fill="none" stroke="#23262F" stroke-width="16" stroke-linecap="round"/>
+                <path d="M150 300 C95 305 78 260 105 230 C118 215 128 226 118 240" fill="none" stroke="#6F8FA6" stroke-width="10" stroke-linecap="round"/>
+                <!-- back leg -->
+                <path d="M158 310 L110 356 q-14 8 -26 4" fill="none" stroke="#23262F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M158 310 L110 356 q-14 8 -26 4" fill="none" stroke="#6F8FA6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="84" cy="361" rx="18" ry="9" fill="#FFFDF6" stroke="#23262F" stroke-width="3.5"/>
+                <!-- body -->
+                <ellipse cx="182" cy="272" rx="56" ry="66" transform="rotate(18 182 272)" fill="#6F8FA6" stroke="#23262F" stroke-width="4.5"/>
+                <ellipse cx="192" cy="288" rx="30" ry="42" transform="rotate(18 192 288)" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                <!-- front leg -->
+                <path d="M212 316 L236 356 q10 8 22 6" fill="none" stroke="#23262F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M212 316 L236 356 q10 8 22 6" fill="none" stroke="#6F8FA6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="260" cy="361" rx="18" ry="9" fill="#FFFDF6" stroke="#23262F" stroke-width="3.5"/>
+                <!-- reaching arm + frying pan -->
+                <path d="M222 238 Q268 220 296 206" fill="none" stroke="#23262F" stroke-width="18" stroke-linecap="round"/>
+                <path d="M222 238 Q268 220 296 206" fill="none" stroke="#6F8FA6" stroke-width="12" stroke-linecap="round"/>
+                <circle cx="298" cy="205" r="11" fill="#FFFDF6" stroke="#23262F" stroke-width="3.5"/>
+                <g class="pan" transform="rotate(-18 355 190)">
+                  <rect x="292" y="195" width="52" height="10" rx="5" fill="#3A3F4B" stroke="#23262F" stroke-width="3"/>
+                  <ellipse cx="370" cy="188" rx="36" ry="14" fill="#3A3F4B" stroke="#23262F" stroke-width="4"/>
+                  <ellipse cx="370" cy="184" rx="28" ry="9" fill="#596070" stroke="#23262F" stroke-width="2"/>
+                </g>
+                <!-- head -->
+                <g class="tom-head">
+                  <path d="M146 166 L136 112 L180 138Z" fill="#6F8FA6" stroke="#23262F" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M150 156 L145 126 L170 142Z" fill="#F3B8A6" stroke="#23262F" stroke-width="2"/>
+                  <path d="M226 156 L246 108 L252 168Z" fill="#6F8FA6" stroke="#23262F" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M229 149 L241 121 L244 157Z" fill="#F3B8A6" stroke="#23262F" stroke-width="2"/>
+                  <ellipse cx="196" cy="182" rx="58" ry="52" fill="#6F8FA6" stroke="#23262F" stroke-width="4.5"/>
+                  <!-- eyes -->
+                  <ellipse cx="178" cy="172" rx="19" ry="22" fill="#FFFDF6" stroke="#23262F" stroke-width="3.5"/>
+                  <ellipse cx="218" cy="170" rx="19" ry="22" fill="#FFFDF6" stroke="#23262F" stroke-width="3.5"/>
+                  <circle cx="185" cy="178" r="7" fill="#23262F"/>
+                  <circle cx="224" cy="176" r="7" fill="#23262F"/>
+                  <circle cx="187" cy="175" r="2.2" fill="#FFFDF6"/>
+                  <circle cx="226" cy="173" r="2.2" fill="#FFFDF6"/>
+                  <!-- eyebrows -->
+                  <path d="M158 145q18-10 34 0M206 143q16-10 32 0" fill="none" stroke="#23262F" stroke-width="4" stroke-linecap="round"/>
+                  <!-- muzzle -->
+                  <ellipse cx="199" cy="207" rx="34" ry="22" fill="#FFFDF6" stroke="#23262F" stroke-width="3.5"/>
+                  <path d="M192 196q8-5 16 0l-8 8Z" fill="#E5484D" stroke="#23262F" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M199 204v8" stroke="#23262F" stroke-width="2.5"/>
+                  <path d="M180 215q19 14 38 0" fill="none" stroke="#23262F" stroke-width="3" stroke-linecap="round"/>
+                  <!-- whiskers -->
+                  <path d="M168 204l-26-6M168 212l-28 3M230 204l26-6M230 212l28 3" stroke="#23262F" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- Motion lines -->
+              <g stroke="#23262F" stroke-width="3.5" stroke-linecap="round" opacity="0.7">
+                <path d="M318 300h-38"/><path d="M326 316h-52"/><path d="M314 332h-30"/>
+              </g>
+
+              <!-- JERRY (mouse) — mini-game hit target -->
+              <g class="jerry-character" id="hero-jerry" role="button" tabindex="0" aria-label="Catch Jerry">
+                <circle cx="462" cy="300" r="76" fill="transparent" />
+                <!-- tail -->
+                <path d="M404 336 C368 348 360 312 386 300 C398 295 398 312 388 314" fill="none" stroke="#23262F" stroke-width="9" stroke-linecap="round"/>
+                <path d="M404 336 C368 348 360 312 386 300 C398 295 398 312 388 314" fill="none" stroke="#C98A56" stroke-width="5" stroke-linecap="round"/>
+                <!-- back leg -->
+                <path d="M414 348l-16 18" stroke="#23262F" stroke-width="11" stroke-linecap="round"/>
+                <ellipse cx="398" cy="368" rx="12" ry="6" fill="#F3B8A6" stroke="#23262F" stroke-width="3"/>
+                <!-- body -->
+                <ellipse cx="444" cy="322" rx="38" ry="42" transform="rotate(14 444 322)" fill="#B57948" stroke="#23262F" stroke-width="4.5"/>
+                <ellipse cx="452" cy="332" rx="21" ry="27" transform="rotate(14 452 332)" fill="#F5D8B3" stroke="#23262F" stroke-width="2.5"/>
+                <!-- front leg -->
+                <path d="M466 350l18 16" stroke="#23262F" stroke-width="11" stroke-linecap="round"/>
+                <ellipse cx="486" cy="368" rx="12" ry="6" fill="#F3B8A6" stroke="#23262F" stroke-width="3"/>
+                <!-- arm holding cheese -->
+                <path d="M466 298q20-22 34-26" fill="none" stroke="#23262F" stroke-width="11" stroke-linecap="round"/>
+                <path d="M466 298q20-22 34-26" fill="none" stroke="#B57948" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="502" cy="271" r="7" fill="#F3B8A6" stroke="#23262F" stroke-width="2.5"/>
+                <!-- cheese wedge -->
+                <g class="cheese-wedge">
+                  <path d="M492 264 536 236 542 272Z" fill="#FFC93C" stroke="#23262F" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="520" cy="258" r="4" fill="#F2A900"/>
+                  <circle cx="531" cy="266" r="2.6" fill="#F2A900"/>
+                </g>
+                <!-- ears -->
+                <circle cx="434" cy="264" r="22" fill="#B57948" stroke="#23262F" stroke-width="4.5"/>
+                <circle cx="434" cy="264" r="12" fill="#F3B8A6" stroke="#23262F" stroke-width="2"/>
+                <circle cx="478" cy="264" r="20" fill="#B57948" stroke="#23262F" stroke-width="4.5"/>
+                <circle cx="478" cy="264" r="10.5" fill="#F3B8A6" stroke="#23262F" stroke-width="2"/>
+                <!-- head -->
+                <ellipse cx="468" cy="294" rx="36" ry="32" fill="#B57948" stroke="#23262F" stroke-width="4.5"/>
+                <path d="M484 292q26 6 32 20-18 6-34-4Z" fill="#B57948" stroke="#23262F" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="513" cy="311" r="5" fill="#E5484D" stroke="#23262F" stroke-width="2"/>
+                <!-- eyes -->
+                <ellipse cx="462" cy="285" rx="11" ry="14" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                <ellipse cx="483" cy="284" rx="10" ry="13" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                <circle cx="466" cy="289" r="4.5" fill="#23262F"/>
+                <circle cx="487" cy="288" r="4.5" fill="#23262F"/>
+                <circle cx="467" cy="287" r="1.5" fill="#FFFDF6"/>
+                <circle cx="488" cy="286" r="1.5" fill="#FFFDF6"/>
+                <path d="M472 308q10 8 20 0" fill="none" stroke="#23262F" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M488 306l22-6M489 312l22 4" stroke="#23262F" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Sparkles -->
+              <g class="sparkles" fill="#FFFDF6" stroke="#23262F" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M330 110l6 14 14 6-14 6-6 14-6-14-14-6 14-6Z"/>
+                <path d="M520 130l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/>
+              </g>
+            </svg>
+            <div class="stage-caption" data-i18n="hero.stageCaption">Click Jerry · dodge Tom's pan · collect cheese</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 35 Q180 0 360 35 T720 35 T1080 35 T1440 35 V70 H0Z" fill="#FFF6E5"/></svg>
+      </div>
+    </section>
+
+    <!-- Marquee band -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>★ TYPESCRIPT ★ REACT 19 ★ SUPABASE ★ POSTGRESQL ★ ROW LEVEL SECURITY ★ PHP 8.3 ★ DOCKER ★ RTL &amp; i18n ★ CHEESE ★ </span>
+        <span>★ TYPESCRIPT ★ REACT 19 ★ SUPABASE ★ POSTGRESQL ★ ROW LEVEL SECURITY ★ PHP 8.3 ★ DOCKER ★ RTL &amp; i18n ★ CHEESE ★ </span>
+      </div>
+    </div>
+
+    <!-- ABOUT / SCENE 02 -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="scene-tag"><span class="scene-tag__num">02</span> <span data-i18n="about.scene">THE PLOT</span></div>
+          <h2 id="about-title" data-i18n="about.title">A developer who sweats the details (and the drawers)</h2>
+          <p class="section-head__sub" data-i18n="about.sub">Based in Djelfa, Algeria · Building for the web since 2022</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy card">
+            <p data-i18n="about.p1">I'm Abd elAzziz Benali, a full-stack developer who likes turning messy real-world problems into calm, fast, secure products. My favorite chase is the one between a great design system and a rock-solid database.</p>
+            <p data-i18n="about.p2">I work across the stack: React + TypeScript frontends with obsessive Arabic RTL and trilingual polish, PostgreSQL &amp; Supabase schemas with hardened Row Level Security, and PHP/Java backends that actually hold up under real usage. I've shipped a luxury jewelry platform, an intercity transport booking system, and a transit passenger + staff console.</p>
+            <p data-i18n="about.p3">Off-screen? I have a soft spot for classic cartoons — especially a certain blue cat and his impossibly clever mouse. This portfolio is a little tribute to that eternal chase: build, dodge, iterate, never give up.</p>
+            <div class="tag-row">
+              <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Supabase</span>
+              <span class="tag">PostgreSQL</span><span class="tag">PHP 8.3</span><span class="tag">Docker</span>
+              <span class="tag">RLS &amp; Security</span><span class="tag">AR / FR / EN · RTL</span>
+            </div>
+          </div>
+
+          <aside class="character-card card">
+            <div class="character-card__top">
+              <div class="character-card__avatar" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="84" height="84">
+                  <circle cx="50" cy="50" r="46" fill="#FFC93C" stroke="#23262F" stroke-width="4"/>
+                  <path d="M50 14 61 39 88 39 66 55 74 82 50 66 26 82 34 55 12 39 39 39Z" fill="#FFFDF6" stroke="#23262F" stroke-width="3" stroke-linejoin="round" opacity="0.4"/>
+                  <text x="50" y="62" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="38" fill="#23262F" letter-spacing="2">AB</text>
+                </svg>
+              </div>
+              <div>
+                <span class="micro-label" data-i18n="about.characterLabel">CHARACTER SHEET</span>
+                <h3>Abd elAzziz Benali</h3>
+                <p class="character-card__role" data-i18n="about.characterRole">Full-Stack Web Developer</p>
+              </div>
+            </div>
+            <dl class="character-card__list">
+              <div><dt data-i18n="about.base">Base</dt><dd data-i18n="hero.location">Djelfa, Algeria</dd></div>
+              <div><dt data-i18n="about.speaks">Speaks</dt><dd>العربية · Français · English</dd></div>
+              <div><dt data-i18n="about.focus">Focus</dt><dd data-i18n="about.focusVal">Secure full-stack web apps, design systems, RTL/i18n</dd></div>
+              <div><dt data-i18n="about.fuel">Fuel</dt><dd data-i18n="about.fuelVal">Cheese, clean migrations &amp; Carson &amp; Jones</dd></div>
+              <div><dt data-i18n="about.status">Status</dt><dd><span class="status-dot" aria-hidden="true"></span> <span data-i18n="hero.available">Open to work &amp; collaborations</span></dd></div>
+            </dl>
+            <a class="btn btn--small btn--ink" href="https://github.com/abdelazzizbenali" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              <span data-i18n="about.githubBtn">Explore my GitHub</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / SCENE 03 -->
+    <section class="section section--tint" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="scene-tag"><span class="scene-tag__num">03</span> <span data-i18n="work.scene">THE EPISODES</span></div>
+          <h2 id="work-title" data-i18n="work.title">Things I've built (no catapults required)</h2>
+          <p class="section-head__sub" data-i18n="work.sub">Real projects, real databases, real users — with a dash of cartoon chaos</p>
+        </div>
+
+        <div class="projects">
+          <!-- Featured: HULIY -->
+          <article class="project project--featured card reveal">
+            <div class="project__art project__art--huliy">
+              <svg viewBox="0 0 420 300" role="img" aria-label="HULIY jewelry illustration">
+                <defs>
+                  <pattern id="huliyDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#F2C879" opacity="0.22"/></pattern>
+                </defs>
+                <rect width="420" height="300" fill="#2B2438"/>
+                <rect width="420" height="300" fill="url(#huliyDots)"/>
+                <circle cx="210" cy="140" r="104" fill="#3A2F49" stroke="#E5B85C" stroke-width="2" stroke-dasharray="6 6"/>
+                <!-- necklace chain -->
+                <path d="M130 52 Q210 190 290 52" fill="none" stroke="#E5B85C" stroke-width="4" stroke-linecap="round"/>
+                <!-- pendant -->
+                <path d="M210 118 245 156 210 212 175 156Z" fill="#E5B85C" stroke="#23262F" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M210 130 234 158 210 198 186 158Z" fill="#8E6FD6" stroke="#23262F" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M210 130 210 198 186 158Z" fill="#B79BF2" opacity="0.7"/>
+                <circle cx="210" cy="112" r="7" fill="#E5B85C" stroke="#23262F" stroke-width="3"/>
+                <!-- sparkles -->
+                <g fill="#FFF3D1">
+                  <path d="M108 118l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/>
+                  <path d="M320 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/>
+                  <path d="M312 210l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+                </g>
+                <text x="210" y="268" text-anchor="middle" fill="#E5B85C" font-family="Cairo, serif" font-size="30" font-weight="900">حُلِيّ</text>
+              </svg>
+              <span class="project__badge" data-i18n="work.featured">★ FEATURED EPISODE</span>
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span data-i18n="work.huliyCat">E-COMMERCE · TRILINGUAL · RTL</span><span>2026</span></div>
+              <h3>HULIY <span class="project__native">حُلِيّ</span></h3>
+              <p data-i18n="work.huliyDesc">A complete luxury jewelry storefront and admin suite in Arabic, French and English. Guest checkout, wilaya→commune cascade, multi-warehouse inventory reservations, order notes, reviews, coupons, analytics and a full audit trail — all guarded by 24 hand-tuned SQL migrations.</p>
+              <ul class="project__bullets">
+                <li data-i18n="work.huliyB1">React 19 + TypeScript + Tailwind 4 + Supabase, with RTL-aware drawers and trilingual auth emails</li>
+                <li data-i18n="work.huliyB2">Hardened RLS, account-status enforcement, rate-limited RPCs, payment webhook &amp; CSP/HSTS headers</li>
+              </ul>
+              <div class="chip-row">
+                <span>React 19</span><span>TypeScript</span><span>Tailwind 4</span><span>Supabase</span><span>PostgreSQL</span><span>i18next</span><span>Zod</span>
+              </div>
+              <div class="project__links">
+                <a class="btn btn--small btn--primary" href="https://huliy.run.place/" target="_blank" rel="noopener noreferrer" data-i18n="work.live">Live site ↗</a>
+                <a class="btn btn--small btn--outline" href="https://github.com/abdelazzizbenali/huliy" target="_blank" rel="noopener noreferrer" data-i18n="work.source">Source code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tariki -->
+          <article class="project card reveal">
+            <div class="project__art project__art--tariki">
+              <svg viewBox="0 0 420 220" role="img" aria-label="Tariki transport booking illustration">
+                <rect width="420" height="220" fill="#DCEBF2"/>
+                <circle cx="340" cy="52" r="28" fill="#FFC93C" stroke="#23262F" stroke-width="3.5"/>
+                <path d="M0 172 Q210 140 420 172 V220 H0Z" fill="#7CC6A8" stroke="#23262F" stroke-width="3.5"/>
+                <path d="M20 200 Q210 168 400 200" fill="none" stroke="#FFFDF6" stroke-width="4" stroke-dasharray="14 12"/>
+                <!-- bus -->
+                <g transform="translate(88 76)">
+                  <rect x="0" y="14" width="170" height="76" rx="16" fill="#E5484D" stroke="#23262F" stroke-width="4"/>
+                  <rect x="12" y="26" width="44" height="32" rx="5" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                  <rect x="64" y="26" width="44" height="32" rx="5" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                  <rect x="116" y="26" width="42" height="32" rx="5" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                  <circle cx="38" cy="94" r="15" fill="#23262F"/><circle cx="38" cy="94" r="6" fill="#FFFDF6"/>
+                  <circle cx="132" cy="94" r="15" fill="#23262F"/><circle cx="132" cy="94" r="6" fill="#FFFDF6"/>
+                  <rect x="150" y="56" width="14" height="12" rx="3" fill="#FFC93C" stroke="#23262F" stroke-width="2.5"/>
+                </g>
+                <text x="350" y="140" text-anchor="middle" fill="#23262F" font-family="Cairo, sans-serif" font-size="34" font-weight="900">طريقي</text>
+              </svg>
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span data-i18n="work.tarikiCat">TRANSIT BOOKING · ARABIC-FIRST</span><span>2026</span></div>
+              <h3>Tariki <span class="project__native">طريقي</span></h3>
+              <p data-i18n="work.tarikiDesc">Intercity transport booking for Algeria: search trains, buses and shared taxis, pick seats, book and manage QR e-tickets. Four dedicated interfaces for customers, agencies, stations and admins, backed by PHP 8.3 and PostgreSQL.</p>
+              <div class="chip-row"><span>PHP 8.3</span><span>PostgreSQL</span><span>Docker</span><span>Fly.io</span><span>JS</span></div>
+              <div class="project__links">
+                <a class="btn btn--small btn--primary" href="https://tariki.run.place" target="_blank" rel="noopener noreferrer" data-i18n="work.live">Live site ↗</a>
+                <a class="btn btn--small btn--outline" href="https://github.com/abdelazzizbenali/tariki" target="_blank" rel="noopener noreferrer" data-i18n="work.source">Source code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Wasla -->
+          <article class="project card reveal">
+            <div class="project__art project__art--wasla">
+              <svg viewBox="0 0 420 220" role="img" aria-label="Wasla transit map illustration">
+                <rect width="420" height="220" fill="#E8F5EC"/>
+                <g stroke="#B9DEC6" stroke-width="2">
+                  <path d="M0 60h420M0 120h420M0 180h420M70 0v220M140 0v220M210 0v220M280 0v220M350 0v220"/>
+                </g>
+                <path d="M62 160 Q120 80 190 118 T350 62" fill="none" stroke="#23262F" stroke-width="8" stroke-linecap="round"/>
+                <path d="M62 160 Q120 80 190 118 T350 62" fill="none" stroke="#FFC93C" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
+                <g stroke="#23262F" stroke-width="3.5">
+                  <circle cx="62" cy="160" r="13" fill="#E5484D"/>
+                  <circle cx="190" cy="118" r="11" fill="#FFFDF6"/>
+                  <circle cx="350" cy="62" r="13" fill="#6F8FA6"/>
+                </g>
+                <rect x="255" y="142" width="130" height="52" rx="10" fill="#FFFDF6" stroke="#23262F" stroke-width="3.5"/>
+                <text x="320" y="177" text-anchor="middle" fill="#23262F" font-family="Cairo, sans-serif" font-size="28" font-weight="900">وصلة</text>
+              </svg>
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span data-i18n="work.waslaCat">PASSENGER + STAFF CONSOLE</span><span>2025</span></div>
+              <h3>Wasla <span class="project__native">وصلة</span></h3>
+              <p data-i18n="work.waslaDesc">A passenger trip planner with scheduled transfers, Leaflet stop maps and QR tickets, paired with a schema-driven TransitFlow staff console for orders, payments and network data.</p>
+              <div class="chip-row"><span>PHP 8.2</span><span>MySQL 8</span><span>Leaflet</span><span>QR</span><span>Python demo</span></div>
+              <div class="project__links">
+                <a class="btn btn--small btn--outline" href="https://github.com/abdelazzizbenali/wasla" target="_blank" rel="noopener noreferrer" data-i18n="work.source">Source code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- VetCustomerManager -->
+          <article class="project card reveal">
+            <div class="project__art project__art--vet">
+              <svg viewBox="0 0 420 220" role="img" aria-label="VetCustomerManager paw illustration">
+                <rect width="420" height="220" fill="#F6E7D2"/>
+                <g fill="#B57948" stroke="#23262F" stroke-width="3.5">
+                  <ellipse cx="178" cy="72" rx="17" ry="24" transform="rotate(-18 178 72)"/>
+                  <ellipse cx="216" cy="62" rx="17" ry="25" transform="rotate(-6 216 62)"/>
+                  <ellipse cx="256" cy="68" rx="17" ry="24" transform="rotate(12 256 68)"/>
+                  <ellipse cx="288" cy="88" rx="15" ry="22" transform="rotate(28 288 88)"/>
+                  <path d="M168 128c0-26 20-42 46-42 16 0 24 8 32 8s16-8 32-8c26 0 46 16 46 42 0 30-26 48-58 48-14 0-20-6-20-6s-6 6-20 6c-32 0-58-18-58-48Z"/>
+                </g>
+                <path d="M140 190h140" stroke="#23262F" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+              </svg>
+            </div>
+            <div class="project__body">
+              <div class="project__meta"><span data-i18n="work.vetCat">JAVA · DESKTOP / DOMAIN</span><span>2025</span></div>
+              <h3>VetCustomerManager</h3>
+              <p data-i18n="work.vetDesc">A Java application for managing veterinary clinic customers and records, maintained over multiple releases with a Maven GitHub Packages publish workflow.</p>
+              <div class="chip-row"><span>Java</span><span>Maven</span><span>GitHub Actions</span></div>
+              <div class="project__links">
+                <a class="btn btn--small btn--outline" href="https://github.com/abdelazzizbenali/VetCustomerManager" target="_blank" rel="noopener noreferrer" data-i18n="work.source">Source code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="work-note">
+          <span aria-hidden="true">🐭</span>
+          <p data-i18n-html="work.collab">Also collaborated on shared admin modules for <a href="https://github.com/Imust06/web-project" target="_blank" rel="noopener noreferrer">Imust06/web-project</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLKIT / SCENE 04 -->
+    <section class="section" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="scene-tag"><span class="scene-tag__num">04</span> <span data-i18n="toolkit.scene">TOM'S TOOLKIT</span></div>
+          <h2 id="toolkit-title" data-i18n="toolkit.title">Everything in the cartoon utility belt</h2>
+          <p class="section-head__sub" data-i18n="toolkit.sub">From design tokens to database triggers — the whole chase</p>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="tool-card card reveal">
+            <div class="tool-card__icon" aria-hidden="true">🎨</div>
+            <h3 data-i18n="toolkit.frontendTitle">Frontend &amp; Design</h3>
+            <p data-i18n="toolkit.frontendDesc">Interfaces that feel snappy on a phone and deliberate on a desktop.</p>
+            <div class="chip-row"><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Vite</span><span>Motion</span><span>TanStack Query</span><span>Design Systems</span></div>
+          </div>
+          <div class="tool-card card reveal">
+            <div class="tool-card__icon" aria-hidden="true">⚙️</div>
+            <h3 data-i18n="toolkit.backendTitle">Backend &amp; APIs</h3>
+            <p data-i18n="toolkit.backendDesc">Server logic, transactional workflows and integrations built to be reasoned about.</p>
+            <div class="chip-row"><span>PHP 8.3</span><span>Node / Edge Functions</span><span>Java</span><span>REST APIs</span><span>Webhooks</span><span>Auth &amp; OTP</span></div>
+          </div>
+          <div class="tool-card card reveal">
+            <div class="tool-card__icon" aria-hidden="true">🔒</div>
+            <h3 data-i18n="toolkit.dataTitle">Data &amp; Security</h3>
+            <p data-i18n="toolkit.dataDesc">The doors are locked in the database, not just hidden in the UI.</p>
+            <div class="chip-row"><span>PostgreSQL</span><span>MySQL</span><span>Supabase</span><span>RLS Policies</span><span>SQL Migrations</span><span>Audit Logs</span><span>CSP / HSTS</span></div>
+          </div>
+          <div class="tool-card card reveal">
+            <div class="tool-card__icon" aria-hidden="true">🚀</div>
+            <h3 data-i18n="toolkit.deliveryTitle">Delivery &amp; Polish</h3>
+            <p data-i18n="toolkit.deliveryDesc">Dockerized, deployed, documented, and verified in a real browser.</p>
+            <div class="chip-row"><span>Docker</span><span>Fly.io</span><span>Apache</span><span>GitHub Actions</span><span>AR / FR / EN</span><span>RTL Layouts</span><span>SEO</span></div>
+          </div>
+        </div>
+
+        <div class="meters card reveal">
+          <div class="meters__head">
+            <h3 data-i18n="toolkit.metersTitle">The Cheese-O-Meter</h3>
+            <p data-i18n="toolkit.metersSub">Where I spend most of my chase energy</p>
+          </div>
+          <div class="meters__list">
+            <div class="meter">
+              <div class="meter__label"><span data-i18n="toolkit.m1">Secure full-stack architecture</span><span class="meter__pct">95%</span></div>
+              <div class="meter__bar"><span style="--w:95%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="meter__label"><span data-i18n="toolkit.m2">Trilingual &amp; RTL UX polish</span><span class="meter__pct">92%</span></div>
+              <div class="meter__bar"><span style="--w:92%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="meter__label"><span data-i18n="toolkit.m3">Database modeling &amp; RLS</span><span class="meter__pct">90%</span></div>
+              <div class="meter__bar"><span style="--w:90%"></span></div>
+            </div>
+            <div class="meter">
+              <div class="meter__label"><span data-i18n="toolkit.m4">Dodging cartoon anvils</span><span class="meter__pct">78%</span></div>
+              <div class="meter__bar"><span style="--w:78%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH / SCENE 05 -->
+    <section class="section section--tint" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="scene-tag"><span class="scene-tag__num">05</span> <span data-i18n="approach.scene">THE GAME PLAN</span></div>
+          <h2 id="approach-title" data-i18n="approach.title">How every episode gets made</h2>
+          <p class="section-head__sub" data-i18n="approach.sub">A repeatable recipe, with room for improv</p>
+        </div>
+        <div class="steps">
+          <div class="step card reveal">
+            <span class="step__num">01</span>
+            <div class="step__icon" aria-hidden="true">✏️</div>
+            <h3 data-i18n="approach.s1Title">Design system first</h3>
+            <p data-i18n="approach.s1Desc">Tokens, typography and brand identity before the first component — including Arabic, French and English from day one.</p>
+          </div>
+          <div class="step card reveal">
+            <span class="step__num">02</span>
+            <div class="step__icon" aria-hidden="true">🔐</div>
+            <h3 data-i18n="approach.s2Title">Lock the doors early</h3>
+            <p data-i18n="approach.s2Desc">Row Level Security, transactional migrations and audit trails tested against real Postgres — never bolted on at the end.</p>
+          </div>
+          <div class="step card reveal">
+            <span class="step__num">03</span>
+            <div class="step__icon" aria-hidden="true">✨</div>
+            <h3 data-i18n="approach.s3Title">Make it feel alive</h3>
+            <p data-i18n="approach.s3Desc">RTL-correct drawers, responsive mobile layouts, instant feedback and micro-interactions that make the product memorable.</p>
+          </div>
+          <div class="step card reveal">
+            <span class="step__num">04</span>
+            <div class="step__icon" aria-hidden="true">🏁</div>
+            <h3 data-i18n="approach.s4Title">Ship, verify, harden</h3>
+            <p data-i18n="approach.s4Desc">Security headers, real-browser checks, docs and clean deployments — then iterate until the chase is worth watching.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS / PREVIOUSLY ON -->
+    <section class="section stats-section" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <div class="scene-tag"><span class="scene-tag__num">06</span> <span data-i18n="stats.scene">PREVIOUSLY ON...</span></div>
+          <h2 id="stats-title" data-i18n="stats.title">The receipt from the chase</h2>
+        </div>
+        <div class="stats">
+          <div class="stat card"><strong>66+</strong><span data-i18n="stats.s1">commits on HULIY</span></div>
+          <div class="stat card"><strong>24</strong><span data-i18n="stats.s2">SQL migrations written &amp; verified</span></div>
+          <div class="stat card"><strong>179</strong><span data-i18n="stats.s3">files in the Tariki platform</span></div>
+          <div class="stat card"><strong>3</strong><span data-i18n="stats.s4">languages, fully RTL-ready</span></div>
+        </div>
+        <p class="stats__foot" data-i18n="stats.foot">Numbers pulled straight from the public GitHub repositories — no cartoon exaggeration.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT / SCENE 07 -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel card">
+          <div class="contact-panel__copy">
+            <div class="scene-tag"><span class="scene-tag__num">07</span> <span data-i18n="contact.scene">THE FINAL SCENE</span></div>
+            <h2 id="contact-title" data-i18n="contact.title">Got a project worth chasing?</h2>
+            <p data-i18n="contact.desc">I'm open to freelance work, collaborations and interesting engineering problems. Head over to GitHub, explore the code, and let's cook up something delightful.</p>
+            <div class="contact-panel__actions">
+              <a class="btn btn--primary btn--lg" href="https://github.com/abdelazzizbenali" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                <span data-i18n="contact.githubBtn">Say hello on GitHub</span>
+              </a>
+              <button type="button" class="btn btn--ghost btn--lg" id="copy-btn" data-url="https://github.com/abdelazzizbenali">
+                <span data-i18n="contact.copyBtn">Copy profile link</span>
+              </button>
+            </div>
+            <div class="contact-panel__links">
+              <a href="https://huliy.run.place/" target="_blank" rel="noopener noreferrer">huliy.run.place ↗</a>
+              <a href="https://tariki.run.place" target="_blank" rel="noopener noreferrer">tariki.run.place ↗</a>
+              <a href="https://github.com/abdelazzizbenali" target="_blank" rel="noopener noreferrer">@abdelazzizbenali ↗</a>
+            </div>
+          </div>
+          <div class="contact-panel__art" aria-hidden="true">
+            <svg viewBox="0 0 260 260" width="100%">
+              <ellipse cx="130" cy="210" rx="92" ry="16" fill="#E8B84B" opacity="0.45"/>
+              <path d="M42 212a88 88 0 0 1 176 0Z" fill="#23262F" stroke="#23262F" stroke-width="4"/>
+              <g class="peeking-jerry">
+                <circle cx="102" cy="166" r="22" fill="#B57948" stroke="#23262F" stroke-width="4"/>
+                <circle cx="102" cy="166" r="11" fill="#F3B8A6" stroke="#23262F" stroke-width="2"/>
+                <circle cx="158" cy="166" r="22" fill="#B57948" stroke="#23262F" stroke-width="4"/>
+                <circle cx="158" cy="166" r="11" fill="#F3B8A6" stroke="#23262F" stroke-width="2"/>
+                <ellipse cx="130" cy="192" rx="38" ry="34" fill="#B57948" stroke="#23262F" stroke-width="4"/>
+                <ellipse cx="121" cy="183" rx="10" ry="13" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                <ellipse cx="141" cy="183" rx="10" ry="13" fill="#FFFDF6" stroke="#23262F" stroke-width="3"/>
+                <circle cx="124" cy="187" r="4.5" fill="#23262F"/>
+                <circle cx="144" cy="187" r="4.5" fill="#23262F"/>
+                <path d="M124 207q7 7 14 0" fill="none" stroke="#23262F" stroke-width="3" stroke-linecap="round"/>
+                <path d="M108 201l-16-4M108 207l-16 3M152 201l16-4M152 207l16 3" stroke="#23262F" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- waving paw holding cheese -->
+                <path d="M166 198q18-22 30-20" fill="none" stroke="#23262F" stroke-width="9" stroke-linecap="round"/>
+                <path d="M166 198q18-22 30-20" fill="none" stroke="#B57948" stroke-width="5" stroke-linecap="round"/>
+                <path d="M190 178 218 164 220 188Z" fill="#FFC93C" stroke="#23262F" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="207" cy="179" r="3" fill="#F2A900"/>
+              </g>
+              <text x="130" y="246" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="22" letter-spacing="2" fill="#23262F" data-i18n="contact.artText">THAT'S ALL, FOLKS! (FOR NOW)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span data-i18n="footer.credit">Made with cheese, ink &amp; way too many CSS keyframes</span> · © <span id="year">2026</span> Abd elAzziz Benali</p>
+      <p class="footer-tribute" data-i18n="footer.tribute">A loving tribute to Tom &amp; Jerry — the original chase that taught us never to give up.</p>
+      <a href="#top" class="back-top" data-i18n="footer.top">Back to the top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Chaos-mode runner mouse -->
+  <div id="jerry-runner" class="jerry-runner" aria-hidden="true">
+    <svg viewBox="0 0 46 36" width="46" height="36">
+      <path d="M12 28C4 30 2 22 7 19" fill="none" stroke="#23262F" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="24" cy="23" rx="13" ry="9" fill="#B57948" stroke="#23262F" stroke-width="2.5"/>
+      <circle cx="28" cy="12" r="7" fill="#B57948" stroke="#23262F" stroke-width="2.5"/>
+      <circle cx="28" cy="12" r="3.5" fill="#F3B8A6"/>
+      <circle cx="35" cy="17" r="5" fill="#B57948" stroke="#23262F" stroke-width="2.5"/>
+      <circle cx="36" cy="16" r="1.2" fill="#23262F"/>
+      <circle cx="30" cy="14" r="1.4" fill="#23262F"/>
+    </svg>
+  </div>
+  <div id="pop-layer" class="pop-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
